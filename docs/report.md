@@ -167,6 +167,8 @@ Prefill matters as much as decode for agents. On the M4 Pro 64 GB mini with the 
 
 The index in [30] labels its figures as 73 published, 246 community and 300 estimated, and reports a 14% median gap between its estimates and measurements. Treat its estimate rows accordingly. The measured M4 24 GB study found that "theoretical estimates were 1.5-2x too optimistic" under real desktop load [29].
 
+Two related measurements from Techmore's own machines. The [benchmark notebook](https://techmore.github.io/local-llm-benchmarks/) puts Qwen 4 on llama.cpp at 25 to 31 tok/s on an M1 Pro MacBook Pro with 32 GB (medians, 128 output tokens). The [M4 mini benchmarks](https://techmore.github.io/m4-mini-reference/benchmarks.html) measured 94 GB/s of memory bandwidth (STREAM Triad) on a base M4 mini with 16 GB under macOS.
+
 ### 2.3 What currently leads for local agent work
 
 Model families that exist on Hugging Face today (verified by listing, 2026-11-18) [15]: Qwen 3.5 (February 2026), Qwen 3.6-35B-A3B (April 2026), Qwen 3.8-27B (August 2026), Gemma 4 (E2B, E4B, 12B, 26B-A4B, 31B; March to May 2026), NVIDIA Nemotron 3.5 Lightning 30B-A3B (August 2026) and Bolt E4B (October 2026), GLM-5.3 and GLM-5.3-Flash (August 2026), DeepSeek V4.1 Flash (September to October 2026), Recursive Flint (October 2026), JetBrains Mellum2.1-12B-A2.5B (September 2026), Cohere North Mini Code 1.0 (June 2026), Kwaipilot KAT-Coder-V2.5 (July 2026), Ornith 1.5 9B and 35B-A3B (August 2026), LiquidAI LFM3 (October 2026), Qwen3-Coder-Next (January 2026), gpt-oss 20b and 120b (August 2025), Devstral Small 2 24B and Devstral 2 123B (December 2025), Mistral Small 4 119B (January 2026), Hermes 4 (August 2025) and Hermes 4.3 36B (November 2025). I found no Phi-5 and no Llama 5; the newest Phi and Llama entries in these searches are old.
@@ -296,6 +298,8 @@ Conclusions:
 | Is the M4 ANE usable on Linux? | No. omarchy-ane has an `h16` bring-up module that does not run real inference yet. Asahi lists ANE as TBA. | omarchy-ane README, [40] |
 | What about M1 and M2 Macs on Linux? | This works. omarchy-mlx reports oMLX at about 82 to 91 tok/s on an M1 Max, and llama.cpp Vulkan with patched Mesa at 27.4 tok/s on Qwen3-30B-A3B on an M1 Max (up from 1.5 tok/s on stock Mesa). M1 Pro GPU is listed as untested; M1 Pro ANE is on by default. | omarchy-mlx README and `docs/ENGINES.md` (project's own measurements, October 2026) |
 | Ordinary x86 or ARM Linux | llama.cpp with CUDA or Vulkan, vLLM on NVIDIA, Ollama. This is the mature path and needs no special comment. | general |
+
+Techmore's [M4 Mac mini reference](https://techmore.github.io/m4-mini-reference/) goes further than the Asahi list on one base M4 mini (status 2026-11-19). It boots Linux unattended to SSH with 2.5 Gb/s Ethernet and HDMI output, using local builds of open pull requests, none merged upstream. GPU acceleration does not work there either, so the conclusion is the same.
 
 Conclusion: keep the M4 minis on macOS as the inference servers and treat Linux machines as clients. M1 and M2 machines are where Linux-side GPU inference is plausible today. The M1 Pro GPU is listed as untested upstream, so a test report for it would be a useful contribution. Re-check M4 status when a Vulkan driver lands; that is the single dependency.
 
